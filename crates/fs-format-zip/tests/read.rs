@@ -82,3 +82,28 @@ fn an_archive_that_unpacks_beyond_the_bound_is_refused() {
         Refusal::TooLargeUnpacked | Refusal::BombRatio
     ));
 }
+
+#[test]
+fn entries_that_pass_one_by_one_but_break_the_total_are_refused() {
+    let data = zip_of(&[
+        ("a.txt", &vec![b'a'; 600]),
+        ("b.txt", &vec![b'b'; 600]),
+        ("c.txt", &vec![b'c'; 600]),
+    ]);
+    assert_eq!(
+        read(&data, &Limits::new(10, 1000, 1000)),
+        Err(Refusal::TooLargeUnpacked)
+    );
+}
+
+#[test]
+fn a_directory_name_that_carries_bytes_is_refused_not_skipped() {
+    let mut writer = ZipWriter::new(Cursor::new(Vec::new()));
+    let options = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
+    writer
+        .start_file("folder/", options)
+        .expect("a file named like a folder");
+    writer.write_all(b"hidden bytes").expect("its bytes");
+    let data = writer.finish().expect("the zip").into_inner();
+    assert!(read(&data, &limits()).is_err());
+}
