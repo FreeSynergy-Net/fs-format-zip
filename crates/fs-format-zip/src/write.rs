@@ -51,15 +51,13 @@ pub fn write(entries: &[Entry], limits: &Limits) -> Result<Vec<u8>, Refusal> {
     }
     let mut writer = ZipWriter::new(Cursor::new(Vec::new()));
     for entry in entries {
-        let method = if is_stored(&entry.name) {
-            CompressionMethod::Stored
+        let base = SimpleFileOptions::default().last_modified_time(DateTime::default());
+        let options = if is_stored(&entry.name) {
+            base.compression_method(CompressionMethod::Stored)
         } else {
-            CompressionMethod::Deflated
+            base.compression_method(CompressionMethod::Deflated)
+                .compression_level(Some(LEVEL))
         };
-        let options = SimpleFileOptions::default()
-            .compression_method(method)
-            .compression_level(Some(LEVEL))
-            .last_modified_time(DateTime::default());
         writer
             .start_file(entry.name.as_str(), options)
             .map_err(|_| Refusal::PathOutside)?;
