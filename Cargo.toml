@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+authors = ["FreeSynergy <support@freesynergy.net>"]
+repository = "https://github.com/FreeSynergy-Net/fs-format-zip"
+publish = ["freesynergy"]
+version = "0.1.0"
+
+[workspace.dependencies]
+# The one guard of a zip container (a registry crate of ours; the local build patches it from an uncommitted file).
+fs-lib-archive-guard = { version = "0.0.1", registry = "freesynergy" }
+# Foreign code, used unchanged: only for the tests that make a zip (the package itself reads through the guard).
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
