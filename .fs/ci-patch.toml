@@ -1,0 +1,6 @@
+# CI patch by sha (tool step for a branch; NEVER on a landing head).
+[registries.freesynergy]
+index = "https://github.com/FreeSynergy-Net/fs-crates"
+
+[patch.freesynergy]
+fs-lib-archive-guard = { git = "https://github.com/FreeSynergy-Net/fs-lib-archive-guard", rev = "42790fdf46d6b6676c044145b5fdc55dc98bcff9" }
