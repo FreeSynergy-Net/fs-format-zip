@@ -7,7 +7,7 @@ use fs_lib_archive_guard::{Policy, check, entry_names, read_entry};
 
 use crate::Entry;
 
-/// What a zip entry that is a nested archive ends with: refused by the guard (a nested archive is also found by its magic bytes).
+/// What a zip entry that is a nested archive ends with: refused by the guard. The guard also finds a nested archive by the ZIP magic bytes only, not by the magic of tar, gzip, 7z or rar, so those are caught by their ending alone.
 const ARCHIVE_ENDINGS: &[&str] = &[".zip", ".tar", ".gz", ".tgz", ".7z", ".rar", ".jar"];
 
 /// The policy of this format: no XML rule, no marker, nested archives refused.
