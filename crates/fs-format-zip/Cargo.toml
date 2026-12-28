@@ -13,7 +13,7 @@ readme = "README.md"
 [dependencies]
 fs-lib-archive-guard.workspace = true
 
-[dev-dependencies]
+# Foreign code, used unchanged: the container writer behind `write`.
 zip.workspace = true
 
 [lints]

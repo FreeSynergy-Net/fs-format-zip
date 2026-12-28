@@ -7,7 +7,9 @@
 
 mod entry;
 mod read;
+mod write;
 
 pub use entry::Entry;
 pub use fs_lib_archive_guard::{Limits, Refusal};
 pub use read::read;
+pub use write::write;

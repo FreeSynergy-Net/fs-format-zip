@@ -11,7 +11,7 @@ use crate::Entry;
 const ARCHIVE_ENDINGS: &[&str] = &[".zip", ".tar", ".gz", ".tgz", ".7z", ".rar", ".jar"];
 
 /// The policy of this format: no XML rule, no marker, nested archives refused.
-const POLICY: Policy = Policy {
+pub(crate) const POLICY: Policy = Policy {
     xml_endings: &[],
     archive_endings: ARCHIVE_ENDINGS,
     markers: &[],
