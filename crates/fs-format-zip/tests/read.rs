@@ -3,8 +3,8 @@
 use std::io::{Cursor, Write};
 
 use fs_format_zip::{Entry, Limits, Refusal, read};
-use zip::write::{SimpleFileOptions, ZipWriter};
 use zip::CompressionMethod;
+use zip::write::{SimpleFileOptions, ZipWriter};
 
 fn zip_of(parts: &[(&str, &[u8])]) -> Vec<u8> {
     let mut writer = ZipWriter::new(Cursor::new(Vec::new()));
@@ -35,8 +35,14 @@ fn the_entries_read_back_in_order_and_a_directory_is_skipped() {
     assert_eq!(
         entries,
         [
-            Entry { name: "notes/a.txt".to_owned(), bytes: b"first".to_vec() },
-            Entry { name: "images/b.png".to_owned(), bytes: b"second".to_vec() },
+            Entry {
+                name: "notes/a.txt".to_owned(),
+                bytes: b"first".to_vec()
+            },
+            Entry {
+                name: "images/b.png".to_owned(),
+                bytes: b"second".to_vec()
+            },
         ]
     );
 }
