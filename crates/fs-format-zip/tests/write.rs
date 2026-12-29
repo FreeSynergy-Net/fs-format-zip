@@ -127,3 +127,22 @@ fn an_empty_list_is_a_valid_empty_zip() {
         Vec::<Entry>::new()
     );
 }
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Pins the exact bytes of a small zip: "deterministic" holds per locked deflate backend, so a lock change that moves the deflate output
+/// turns this red on purpose and the bytes are pinned again after a look at the change.
+#[test]
+fn the_bytes_of_a_small_zip_are_pinned() {
+    let bytes = write(
+        &[entry("a.txt", b"hello"), entry("b.png", b"PNGDATA")],
+        &limits(),
+    )
+    .unwrap();
+    assert_eq!(
+        hex(&bytes),
+        "504b03041400000008000000210086a61036070000000500000005000000612e747874cb48cdc9c90700504b03040a00000000000000210047181adb070000000700000005000000622e706e67504e4744415441504b010214031400000008000000210086a610360700000005000000050000000000000000000000a48100000000612e747874504b01020a030a00000000000000210047181adb0700000007000000050000000000000000000000a4812a000000622e706e67504b0506000000000200020066000000540000000000"
+    );
+}
