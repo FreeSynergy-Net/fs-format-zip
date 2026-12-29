@@ -129,7 +129,12 @@ fn an_empty_list_is_a_valid_empty_zip() {
 }
 
 fn hex(bytes: &[u8]) -> String {
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
+    use std::fmt::Write;
+    let mut text = String::new();
+    for byte in bytes {
+        write!(text, "{byte:02x}").expect("a string takes a write");
+    }
+    text
 }
 
 /// Pins the exact bytes of a small zip: "deterministic" holds per locked deflate backend, so a lock change that moves the deflate output
