@@ -35,7 +35,7 @@ impl WriteProblem {
     #[must_use]
     pub const fn word(self) -> &'static str {
         match self {
-            Self::Refused(_) => "zip-refused",
+            Self::Refused(refusal) => refusal.word(),
             Self::DirectoryWithBytes => "zip-directory-with-bytes",
             Self::Container(Stage::Start) => "zip-container-start",
             Self::Container(Stage::Bytes) => "zip-container-bytes",

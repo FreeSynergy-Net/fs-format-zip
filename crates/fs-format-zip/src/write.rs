@@ -27,8 +27,8 @@ const STORED_ENDINGS: &str = include_str!("../data/stored-endings.txt");
 /// bound are refused with the guard's words. No encryption and no zip64.
 ///
 /// A very compressible entry can trip the guard's ratio bound on the writer's own zip ([`Refusal::BombRatio`] inside
-/// [`WriteProblem::Refused`]): the writer fails closed, it never returns a zip its own reader would refuse. A caller that needs such an
-/// entry names it with a stored ending (see `data/stored-endings.txt`).
+/// [`WriteProblem::Refused`]): the writer fails closed, it never returns a zip its own reader would refuse (the entry is never renamed or
+/// altered to get under the bound).
 ///
 /// # Errors
 /// [`WriteProblem::Refused`] with [`Refusal::TooManyEntries`], [`Refusal::TooLargeUnpacked`] or [`Refusal::DuplicateName`] before anything

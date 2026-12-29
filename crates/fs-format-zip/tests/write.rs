@@ -65,7 +65,10 @@ fn the_words_of_the_problems_are_stable() {
         WriteProblem::Container(Stage::Finish).word(),
         "zip-container-finish"
     );
-    assert_eq!(WriteProblem::Refused(Refusal::NotZip).word(), "zip-refused");
+    assert_eq!(
+        WriteProblem::Refused(Refusal::NotZip).word(),
+        Refusal::NotZip.word()
+    );
 }
 
 #[test]
