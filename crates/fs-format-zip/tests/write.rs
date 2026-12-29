@@ -127,3 +127,17 @@ fn an_empty_list_is_a_valid_empty_zip() {
         Vec::<Entry>::new()
     );
 }
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+#[test]
+fn pin_the_bytes_of_a_small_zip() {
+    let bytes = write(
+        &[entry("a.txt", b"hello"), entry("b.png", b"PNGDATA")],
+        &limits(),
+    )
+    .unwrap();
+    assert_eq!(hex(&bytes), "", "PRINT THE BYTES");
+}
