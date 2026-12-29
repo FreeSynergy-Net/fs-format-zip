@@ -1,0 +1,20 @@
+[package]
+name = "fs-format-zip"
+description = "The ZIP format of FreeSynergy, the reading side: the bytes of a zip in, its entries out in memory, every bound checked by the one archive guard before a byte is read"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+readme = "README.md"
+
+[dependencies]
+fs-lib-archive-guard.workspace = true
+
+# Foreign code, used unchanged: the container writer behind `write`.
+zip.workspace = true
+
+[lints]
+workspace = true
