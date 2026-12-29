@@ -1,0 +1,14 @@
+# Endings of files that already hold compressed data: the zip writer stores them (no second deflate). One per line, lower case, with the dot; "#" starts a comment.
+.png
+.jpg
+.jpeg
+.webp
+.gif
+.jxl
+.avif
+.opus
+.flac
+.mp3
+.ogg
+.mp4
+.webm
