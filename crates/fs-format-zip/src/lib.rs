@@ -6,10 +6,12 @@
 //! size, zip64 and an encrypted entry are refused by the guard before this crate sees a byte. Bytes in, entries out: no file, process or clock.
 
 mod entry;
+mod problem;
 mod read;
 mod write;
 
 pub use entry::Entry;
 pub use fs_lib_archive_guard::{Limits, Refusal};
+pub use problem::{Stage, WriteProblem};
 pub use read::read;
 pub use write::write;

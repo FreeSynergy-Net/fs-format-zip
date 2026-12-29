@@ -6,3 +6,4 @@
 - [ ] `zip` crate: the guard and `fs-format-odf` use major 2; raise all three to the current upstream major in ONE wave.
 - [ ] Security rows from two advisors for every head; rows for a bomb, a path escape, a duplicate, an overlong name, zip64, an encrypted entry.
 - [ ] Level as a setting (default best).
+- [ ] A row that pins the exact bytes of a small zip (A3 K3: deterministic holds per locked deflate backend); needs a local test run to read the bytes, take it with the first full local test run
